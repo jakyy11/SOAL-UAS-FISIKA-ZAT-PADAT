@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1060">
+<title>Latihan Fisika Zat Padat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#c5d1e4;
+  --bg-grad:radial-gradient(circle at 15% 10%,#d1dced 0%,#c4d0e4 52%,#b7c5dc 100%);
+  --shell-bg:rgba(198,211,232,.56);
+  /* 3D Glassmorphism (Soft Anti-Glare Slate) */
+  --glass:rgba(212,223,240,.68);
+  --glass-strong:rgba(218,228,243,.80);
+  --glass-bd-top:rgba(245,250,255,.72);
+  --glass-bd-side:rgba(240,246,255,.48);
+  --glass-bd-bot:rgba(132,152,185,.48);
+  --glass-sh:
+    0 20px 44px -12px rgba(28,46,88,.22),
+    0 6px 16px -4px rgba(28,46,88,.10),
+    inset 0 1.5px 1px rgba(245,250,255,.70),
+    inset 0 -2px 6px rgba(128,148,184,.22);
+  /* Neumorphism (Soft Eye-Friendly Slate-Blue) */
+  --neu-bg:#cfd9eb;
+  --neu-bg-hi:#d7e1f1;
+  --neu-sh:
+    6px 6px 13px rgba(142,158,188,.62),
+    -5px -5px 12px rgba(242,247,255,.72),
+    inset 0 1px 0 rgba(245,250,255,.62);
+  --neu-sh-sm:
+    4px 4px 9px rgba(142,158,188,.58),
+    -3.5px -3.5px 8px rgba(242,247,255,.68),
+    inset 0 1px 0 rgba(245,250,255,.58);
+  --neu-inset:
+    inset 5px 5px 10px rgba(140,156,186,.66),
+    inset -4px -4px 9px rgba(242,247,255,.68);
+  --neu-inset-sm:
+    inset 3px 3px 7px rgba(140,156,186,.64),
+    inset -3px -3px 6px rgba(242,247,255,.65);
+  --fg-bg:#e2ebf7;
+  --ink:#111f38;
+  --mut:#445675;
+  --line:rgba(22,46,98,.13);
+  --b1:#134296;
+  --b2:#2563eb;
+  --b2-grad:linear-gradient(145deg,#3e7cf7 0%,#2563eb 55%,#1b4bc4 100%);
+  --b2-grad-hi:linear-gradient(145deg,#508af9 0%,#2d6bf0 55%,#1f53d1 100%);
+  --b2-sh:
+    5px 7px 16px rgba(37,99,235,.36),
+    -3px -3px 9px rgba(242,247,255,.58),
+    inset 0 1.5px 2px rgba(255,255,255,.58),
+    inset 0 -3px 6px rgba(12,35,98,.35);
+  --b2-sh-hi:
+    6px 8px 18px rgba(37,99,235,.44),
+    -3px -3px 9px rgba(242,247,255,.65),
+    inset 0 1.5px 2px rgba(255,255,255,.66),
+    inset 0 -3px 6px rgba(12,35,98,.35);
+  --b3:rgba(37,99,235,.13);
+  --ac:#0ea5e9;
+  --ok:#15803d;
+  --ok-grad:linear-gradient(145deg,#22c55e,#15803d);
+  --okbg:rgba(205,242,220,.82);
+  --okbd:rgba(22,163,74,.48);
+  --bad:#c81e1e;
+  --bad-grad:linear-gradient(145deg,#f87171,#dc2626);
+  --badbg:rgba(248,218,218,.82);
+  --badbd:rgba(220,38,38,.46);
+  --rg:#c96a04;
+  --ragu-bg:rgba(248,233,194,.86);
+  --ragu-ink:#853a09;
+  --hint-bg:rgba(206,222,246,.74);
+  --exp-bg:rgba(208,238,222,.78);
+}
+
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121728;
+  --bg-grad:radial-gradient(circle at 20% 10%,#1b2340 0%,#121728 55%,#0c101d 100%);
+  --shell-bg:rgba(16,22,39,.52);
+  /* 3D Glassmorphism Dark */
+  --glass:rgba(24,32,56,.66);
+  --glass-strong:rgba(22,30,52,.86);
+  --glass-bd-top:rgba(255,255,255,.24);
+  --glass-bd-side:rgba(255,255,255,.12);
+  --glass-bd-bot:rgba(5,8,18,.78);
+  --glass-sh:
+    0 22px 46px -10px rgba(3,5,14,.72),
+    0 6px 16px -4px rgba(0,0,0,.45),
+    inset 0 1.5px 1px rgba(255,255,255,.18),
+    inset 0 -2px 8px rgba(4,7,18,.55);
+  /* Neumorphism Dark */
+  --neu-bg:#19223b;
+  --neu-bg-hi:#202b4a;
+  --neu-sh:
+    6px 6px 14px rgba(6,9,19,.85),
+    -5px -5px 12px rgba(44,58,98,.42),
+    inset 0 1px 0 rgba(255,255,255,.09);
+  --neu-sh-sm:
+    4px 4px 9px rgba(6,9,19,.82),
+    -3px -3px 8px rgba(44,58,98,.38),
+    inset 0 1px 0 rgba(255,255,255,.08);
+  --neu-inset:
+    inset 5px 5px 11px rgba(6,9,19,.88),
+    inset -4px -4px 10px rgba(44,58,98,.38);
+  --neu-inset-sm:
+    inset 3px 3px 7px rgba(6,9,19,.86),
+    inset -3px -3px 7px rgba(44,58,98,.34);
+  --fg-bg:#f3f7ff;
+  --ink:#eef3ff;
+  --mut:#9db0d4;
+  --line:rgba(165,192,255,.15);
+  --b1:#8cbaff;
+  --b2:#3b82f6;
+  --b2-grad:linear-gradient(145deg,#60a5fa 0%,#3b82f6 55%,#1d4ed8 100%);
+  --b2-grad-hi:linear-gradient(145deg,#74b0ff 0%,#498cf8 55%,#2557e0 100%);
+  --b2-sh:
+    5px 7px 18px rgba(4,8,20,.75),
+    0 0 18px rgba(59,130,246,.32),
+    inset 0 1.5px 2px rgba(255,255,255,.48),
+    inset 0 -3px 6px rgba(10,25,75,.5);
+  --b2-sh-hi:
+    6px 8px 20px rgba(4,8,20,.8),
+    0 0 22px rgba(59,130,246,.42),
+    inset 0 1.5px 2px rgba(255,255,255,.56),
+    inset 0 -3px 6px rgba(10,25,75,.5);
+  --b3:rgba(59,130,246,.20);
+  --ac:#38bdf8;
+  --ok:#4ade80;
+  --ok-grad:linear-gradient(145deg,#4ade80,#16a34a);
+  --okbg:rgba(20,83,45,.48);
+  --okbd:rgba(74,222,128,.45);
+  --bad:#f87171;
+  --bad-grad:linear-gradient(145deg,#fb7185,#dc2626);
+  --badbg:rgba(127,29,29,.45);
+  --badbd:rgba(248,113,113,.45);
+  --rg:#fbbf24;
+  --ragu-bg:rgba(120,53,15,.46);
+  --ragu-ink:#fde68a;
+  --hint-bg:rgba(30,58,138,.36);
+  --exp-bg:rgba(15,48,34,.72);
+}
+
+*{box-sizing:border-box;min-width:0}
+html,body{
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:var(--bg-grad);
+  background-attachment:fixed;
+  color:var(--ink);
+  font:15.5px/1.58 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  overflow-x:clip;
+  transition:background-color .25s,color .25s;
+}
+button,input{font:inherit}
+
+/* Subtle 3D Ambient Floating Orbs Behind Glass (Same Soft Theme) */
+.bg-scene{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  overflow:hidden;
+  pointer-events:none;
+}
+.orb{
+  position:absolute;
+  border-radius:50%;
+  box-shadow:
+    inset -14px -18px 34px rgba(15,23,60,.26),
+    inset 10px 12px 26px rgba(255,255,255,.78),
+    0 26px 52px rgba(59,90,185,.20);
+  animation:orbFloat 14s ease-in-out infinite alternate;
+}
+.orb1{
+  width:240px;height:240px;top:6%;left:calc(50% - 540px);
+  background:radial-gradient(circle at 32% 28%,#ffffff 0%,#bae6fd 38%,#38bdf8 75%,#1d4ed8 100%);
+  opacity:.52;
+}
+.orb2{
+  width:190px;height:190px;top:44%;right:calc(50% - 540px);
+  background:radial-gradient(circle at 30% 30%,#fff0fb 0%,#e9d5ff 40%,#a855f7 86%);
+  opacity:.42;animation-duration:18s;animation-delay:-4s;
+}
+.orb3{
+  width:250px;height:250px;bottom:4%;left:calc(50% - 340px);
+  background:radial-gradient(circle at 30% 28%,#e0faff 0%,#93c5fd 48%,#2563eb 92%);
+  opacity:.44;animation-duration:21s;animation-delay:-9s;
+}
+[data-theme="dark"] .orb1{opacity:.32}
+[data-theme="dark"] .orb2{opacity:.28}
+[data-theme="dark"] .orb3{opacity:.30}
+
+@keyframes orbFloat{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(18px,-24px,0) scale(1.06)}
+}
+
+/* Outer Frosted Shell & 2-Column Container */
+.wrap{
+  max-width:1100px;
+  margin:22px auto 40px;
+  padding:22px;
+  border-radius:36px;
+  background:var(--shell-bg);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-top:1.5px solid var(--glass-bd-top);
+  border-left:1.5px solid var(--glass-bd-side);
+  border-right:1px solid var(--glass-bd-side);
+  border-bottom:2px solid var(--glass-bd-bot);
+  box-shadow:
+    0 28px 68px -16px rgba(22,38,82,.24),
+    inset 0 2px 3px rgba(245,250,255,.46);
+}
+
+/* 3D Glassmorphism Card Base */
+.card{
+  background:var(--glass);
+  backdrop-filter:blur(26px) saturate(185%);
+  -webkit-backdrop-filter:blur(26px) saturate(185%);
+  border-top:1.5px solid var(--glass-bd-top);
+  border-left:1.5px solid var(--glass-bd-side);
+  border-right:1px solid var(--glass-bd-side);
+  border-bottom:1.5px solid var(--glass-bd-bot);
+  border-radius:26px;
+  box-shadow:var(--glass-sh);
+  transition:background .25s,border-color .25s;
+}
+
+/* Top App Strip Inside Shell */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 18px;
+  margin-bottom:18px;
+  border-radius:22px;
+  background:var(--glass-strong);
+}
+.brand-pill{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:13.5px;
+  font-weight:800;
+  color:var(--ink);
+  letter-spacing:-.01em;
+}
+.brand-dot{
+  width:11px;height:11px;border-radius:50%;
+  background:var(--b2-grad);
+  box-shadow:0 0 8px rgba(37,99,235,.6),inset 0 1px 1px rgba(255,255,255,.85);
+  flex:none;
+}
+.top-right{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.neu-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:36px;
+  padding:6px 14px;
+  border-radius:99px;
+  border:1px solid var(--glass-bd-side);
+  background:var(--neu-bg);
+  box-shadow:var(--neu-sh-sm);
+  color:var(--ink);
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  transition:transform .12s,box-shadow .15s,background .15s;
+}
+.neu-pill:hover{background:var(--neu-bg-hi);transform:translateY(-1px)}
+.neu-pill:active{transform:scale(.97);box-shadow:var(--neu-inset-sm)}
+.stat-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:36px;
+  padding:6px 14px;
+  border-radius:99px;
+  background:var(--neu-bg);
+  box-shadow:var(--neu-inset-sm);
+  color:var(--b1);
+  font-size:13px;
+  font-weight:800;
+}
+
+/* Hero Header Card (Soft Icy Neumorphism + 3D Glassmorphism) */
+header.hero{
+  padding:26px 28px;
+  margin-bottom:20px;
+  position:relative;
+  overflow:hidden;
+}
+header.hero::before{
+  content:"";
+  position:absolute;
+  top:-70px;right:40px;
+  width:280px;height:280px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(56,189,248,.30) 0%,rgba(59,130,246,.10) 45%,transparent 72%);
+  pointer-events:none;
+}
+.hin{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 204px;
+  gap:28px;
+  align-items:center;
+  position:relative;
+}
+.kop{
+  font-size:13px;
+  font-weight:700;
+  color:var(--b1);
+  letter-spacing:.01em;
+  margin-bottom:6px;
+}
+h1{
+  font-size:36px;
+  line-height:1.1;
+  margin:0 0 10px;
+  font-weight:800;
+  color:var(--ink);
+  letter-spacing:-.02em;
+}
+.sub{
+  margin:0;
+  font-size:14.5px;
+  line-height:1.58;
+  color:var(--mut);
+  max-width:58ch;
+}
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:16px;
+}
+.chips span{
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--b1);
+  background:var(--neu-bg);
+  box-shadow:var(--neu-sh-sm);
+  border:1px solid var(--glass-bd-side);
+  padding:5px 13px;
+  border-radius:99px;
+}
+
+/* 3D Neumorphic + Glass Frame for wlee.jpg */
+.hfig{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.wlee-frame{
+  position:relative;
+  width:192px;
+  height:192px;
+  padding:8px;
+  border-radius:26px;
+  background:var(--neu-bg);
+  box-shadow:var(--neu-sh);
+  border-top:1.5px solid var(--glass-bd-top);
+  border-left:1.5px solid var(--glass-bd-side);
+  transform:perspective(600px) rotateY(-5deg) rotateX(3deg);
+  transition:transform .28s ease;
+}
+.wlee-frame:hover{
+  transform:perspective(600px) rotateY(0deg) rotateX(0deg) scale(1.02);
+}
+.wlee-inner{
+  position:relative;
+  width:100%;
+  height:100%;
+  border-radius:19px;
+  overflow:hidden;
+  box-shadow:var(--neu-inset-sm);
+}
+.wlee-inner img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.wlee-gloss{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,0) 48%);
+  pointer-events:none;
+}
+
+/* Main 2-Column Quiz Area (Side-by-Side on Laptop & HP) */
+.main{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 338px;
+  gap:20px;
+  align-items:start;
+}
+
+/* Question Card */
+.q{padding:26px}
+.qtop{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+  margin-bottom:14px;
+}
+.tag{
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--b1);
+  background:var(--neu-bg);
+  box-shadow:var(--neu-inset-sm);
+  padding:5px 13px;
+  border-radius:99px;
+}
+.cnt{font-size:13px;color:var(--mut);font-weight:700}
+.qt{font-size:17.5px;font-weight:600;margin:6px 0 16px;line-height:1.56}
+
+figure.fg{
+  margin:0 0 18px;
+  border-radius:18px;
+  padding:14px 12px 8px;
+  background:var(--fg-bg);
+  box-shadow:var(--neu-inset-sm),0 4px 12px rgba(15,28,65,.05);
+  border:1px solid rgba(148,168,204,.28);
+}
+figure.fg svg{display:block;width:100%;max-width:540px;height:auto;margin:auto}
+figure.fg figcaption{text-align:center;font-size:12.5px;font-weight:600;color:#475569;margin-top:6px}
+
+details.h{
+  border-radius:16px;
+  padding:11px 15px;
+  margin-bottom:16px;
+  background:var(--hint-bg);
+  box-shadow:var(--neu-inset-sm);
+  border:1px solid rgba(59,130,246,.28);
+}
+details.h summary{cursor:pointer;font-weight:700;color:var(--b1);font-size:14.5px}
+details.h p{margin:8px 0 2px;font-size:15px}
+
+/* Neumorphic 3D Answer Options */
+.ops{display:grid;gap:12px}
+.op{
+  display:flex;
+  gap:13px;
+  align-items:center;
+  text-align:left;
+  width:100%;
+  min-height:54px;
+  padding:12px 15px;
+  border:1px solid var(--glass-bd-side);
+  background:var(--neu-bg);
+  box-shadow:var(--neu-sh);
+  border-radius:18px;
+  cursor:pointer;
+  color:var(--ink);
+  transition:transform .12s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease;
+}
+.op:not(.on):not(.correct):not(.wrong):hover{
+  background:var(--neu-bg-hi);
+  transform:translateY(-1px);
+}
+.op:active{
+  transform:scale(.99);
+  box-shadow:var(--neu-inset);
+}
+.op b{
+  flex:none;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:var(--neu-bg);
+  box-shadow:var(--neu-inset-sm);
+  color:var(--b1);
+  font-size:13.5px;
+  font-weight:800;
+  transition:all .16s ease;
+}
+.op.on{
+  box-shadow:var(--neu-inset);
+  border-color:rgba(37,99,235,.45);
+  background:var(--b3);
+}
+.op.on b{
+  background:var(--b2-grad);
+  color:#fff;
+  box-shadow:0 4px 10px rgba(37,99,235,.42),inset 0 1px 1px rgba(255,255,255,.65);
+}
+.op.correct{
+  box-shadow:var(--neu-inset);
+  border-color:var(--okbd);
+  background:var(--okbg);
+}
+.op.correct b{
+  background:var(--ok-grad);
+  color:#fff;
+  box-shadow:0 4px 10px rgba(21,128,61,.4),inset 0 1px 1px rgba(255,255,255,.6);
+}
+.op.wrong{
+  box-shadow:var(--neu-inset);
+  border-color:var(--badbd);
+  background:var(--badbg);
+}
+.op.wrong b{
+  background:var(--bad-grad);
+  color:#fff;
+  box-shadow:0 4px 10px rgba(200,30,30,.4),inset 0 1px 1px rgba(255,255,255,.6);
+}
+.op>span{overflow-x:auto;overflow-y:hidden;max-width:100%;line-height:1.5}
+.katex{font-size:1.06em}
+.h .katex{font-size:1.1em}
+
+/* Question Navigation Row */
+.nav{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:22px;
+  padding-top:18px;
+  border-top:1px solid var(--line);
+}
+.nav-mid{display:flex;gap:8px;align-items:center}
+
+.btn{
+  min-height:43px;
+  padding:9px 15px;
+  border-radius:15px;
+  border:1px solid var(--glass-bd-side);
+  background:var(--neu-bg);
+  box-shadow:var(--neu-sh-sm);
+  color:var(--ink);
+  font-size:13.5px;
+  font-weight:700;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:transform .12s,box-shadow .15s,background .15s;
+}
+.btn:not(.pr):not(.on):hover:not(:disabled){
+  background:var(--neu-bg-hi);
+  transform:translateY(-1px);
+}
+.btn:not(.pr):active:not(:disabled){
+  transform:scale(.97);
+  box-shadow:var(--neu-inset-sm);
+}
+.btn.pr{
+  background:var(--b2-grad);
+  border-color:rgba(255,255,255,.35);
+  box-shadow:var(--b2-sh);
+  color:#fff;
+}
+.btn.pr:hover:not(:disabled){
+  background:var(--b2-grad-hi);
+  color:#fff;
+  transform:translateY(-1px);
+  box-shadow:var(--b2-sh-hi);
+}
+.btn.pr:active:not(:disabled){
+  background:var(--b2-grad);
+  color:#fff;
+  transform:scale(.97);
+  box-shadow:inset 0 3px 8px rgba(10,28,82,.48),0 3px 8px rgba(37,99,235,.28);
+}
+.btn.rg.on:hover:not(:disabled),
+.btn.key.on:hover:not(:disabled){
+  transform:translateY(-1px);
+  filter:brightness(.98);
+}
+.btn.rg.on{
+  background:var(--ragu-bg);
+  border-color:var(--rg);
+  color:var(--ragu-ink);
+  box-shadow:var(--neu-inset-sm);
+}
+.btn.key.on{
+  background:var(--okbg);
+  border-color:var(--okbd);
+  color:var(--ok);
+  box-shadow:var(--neu-inset-sm);
+}
+.btn:disabled{opacity:.44;cursor:default}
+button:focus-visible{outline:3px solid #9cc2ff;outline-offset:2px}
+
+/* Pembahasan 3D Glass Box */
+.exp{
+  margin-top:18px;
+  border-top:1.5px solid var(--glass-bd-top);
+  border-left:1.5px solid var(--okbd);
+  border-right:1px solid var(--okbd);
+  border-bottom:1.5px solid var(--okbd);
+  background:var(--exp-bg);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-radius:20px;
+  padding:16px 18px;
+  display:none;
+  box-shadow:var(--glass-sh);
+}
+.exp.on{display:block}
+.exp-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.exp-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--ok-grad);
+  color:#fff;
+  font-size:12.5px;
+  font-weight:800;
+  padding:5px 13px;
+  border-radius:99px;
+  box-shadow:0 4px 10px rgba(21,128,61,.32),inset 0 1px 1px rgba(255,255,255,.55);
+}
+.exp-right{
+  background:var(--glass-strong);
+  border:1px solid var(--okbd);
+  border-radius:14px;
+  padding:11px 14px;
+  margin-bottom:12px;
+  font-size:14.5px;
+}
+.exp-right strong{color:var(--ok)}
+.exp-wrong-title{font-size:13px;font-weight:800;color:var(--bad);margin:0 0 8px}
+.exp-wrong-list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.exp-wrong-list li{
+  background:var(--glass-strong);
+  border:1px solid var(--badbd);
+  border-radius:14px;
+  padding:9px 12px;
+  font-size:14px;
+  line-height:1.5;
+}
+.exp-wrong-list li b{color:var(--bad);margin-right:4px}
+
+/* Right Sidebar: Nomor Soal */
+.side{
+  padding:20px 18px;
+  position:sticky;
+  top:16px;
+}
+.side h2{font-size:16px;font-weight:800;margin:0 0 6px}
+.prog{
+  height:11px;
+  background:var(--neu-bg);
+  box-shadow:var(--neu-inset-sm);
+  border-radius:99px;
+  padding:2px;
+  overflow:hidden;
+  margin:8px 0 6px;
+}
+.prog i{
+  display:block;
+  height:100%;
+  border-radius:99px;
+  background:linear-gradient(90deg,var(--b2),var(--ac));
+  box-shadow:0 0 8px rgba(14,165,233,.5);
+  width:0;
+  transition:width .3s;
+}
+.pt{font-size:12.5px;font-weight:700;color:var(--mut)}
+
+.mode-box{
+  margin-top:12px;
+  padding:10px 13px;
+  border-radius:16px;
+  background:var(--neu-bg);
+  box-shadow:var(--neu-sh-sm);
+  border:1px solid var(--glass-bd-side);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+}
+.switch{position:relative;width:46px;height:25px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.slider{
+  position:absolute;
+  inset:0;
+  background:var(--neu-bg);
+  box-shadow:var(--neu-inset-sm);
+  border-radius:99px;
+  cursor:pointer;
+  transition:.2s;
+}
+.slider:before{
+  content:"";
+  position:absolute;
+  width:19px;
+  height:19px;
+  left:3px;
+  top:3px;
+  background:linear-gradient(145deg,#ffffff,#dce5f4);
+  box-shadow:2px 2px 5px rgba(15,28,65,.28);
+  border-radius:50%;
+  transition:.2s;
+}
+.switch input:checked+.slider{
+  background:var(--ok-grad);
+  box-shadow:inset 2px 2px 5px rgba(0,0,0,.25);
+}
+.switch input:checked+.slider:before{transform:translateX(21px)}
+
+.grp{margin-top:14px}
+.grp h3{font-size:12.5px;color:var(--mut);margin:0 0 8px;font-weight:800}
+.nums{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:7px;
+}
+.n{
+  height:40px;
+  border-radius:12px;
+  border:1px solid var(--glass-bd-side);
+  background:var(--neu-bg);
+  box-shadow:var(--neu-sh-sm);
+  font-weight:800;
+  font-size:13.5px;
+  cursor:pointer;
+  color:var(--ink);
+  position:relative;
+  transition:transform .1s,box-shadow .15s;
+}
+.n:not(.a):not(.r):not(.ok):not(.bad):hover{background:var(--neu-bg-hi);transform:translateY(-1px)}
+.n.a:hover,.n.r:hover,.n.ok:hover,.n.bad:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.n:active{transform:scale(.94);box-shadow:var(--neu-inset-sm)}
+.n.a{
+  background:var(--b2-grad);
+  border-color:rgba(255,255,255,.35);
+  color:#fff;
+  box-shadow:0 4px 10px rgba(37,99,235,.32),inset 0 1px 1px rgba(255,255,255,.5);
+}
+.n.r{
+  background:var(--ragu-bg);
+  border-color:var(--rg);
+  color:var(--ragu-ink);
+}
+.n.a.r{
+  background:var(--b2-grad);
+  color:#fff;
+  border:2px solid var(--rg);
+}
+.n.ok{
+  background:var(--ok-grad);
+  border-color:rgba(255,255,255,.35);
+  color:#fff;
+}
+.n.bad{
+  background:var(--bad-grad);
+  border-color:rgba(255,255,255,.35);
+  color:#fff;
+}
+.n.c{outline:2.5px solid var(--ac);outline-offset:2px}
+
+.leg{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--mut);
+  margin-top:15px;
+}
+.leg i{
+  display:inline-block;
+  width:13px;
+  height:13px;
+  border-radius:4px;
+  vertical-align:-2px;
+  margin-right:4px;
+  border:1px solid var(--line);
+}
+.side .btn{width:100%;margin-top:14px;min-height:45px}
+
+/* Rekap Section */
+#rekap{display:none}
+.rk{padding:28px}
+.rk h2{font-size:28px;font-weight:800;margin:0 0 4px;line-height:1.15}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
+.st{
+  border-radius:18px;
+  padding:14px 16px;
+  background:var(--neu-bg);
+  box-shadow:var(--neu-sh-sm);
+  border-top:1px solid var(--glass-bd-top);
+}
+.st b{display:block;font-size:28px;font-weight:800;line-height:1.1;color:var(--b1)}
+.st span{font-size:12.5px;font-weight:600;color:var(--mut)}
+.bab{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 150px 80px;
+  gap:12px;
+  align-items:center;
+  font-size:14.5px;
+  font-weight:600;
+  padding:6px 0;
+}
+.bar{
+  height:10px;
+  background:var(--neu-bg);
+  box-shadow:var(--neu-inset-sm);
+  border-radius:99px;
+  overflow:hidden;
+  padding:1.5px;
+}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--b2),var(--ac))}
+.bab em{font-style:normal;text-align:right;color:var(--b1);font-weight:700;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{background:var(--b3);color:var(--b1);font-size:12.5px;font-weight:800}
+td.c{text-align:center;font-weight:800}
+.s1{color:var(--ok);font-weight:800}
+.s2{color:var(--rg);font-weight:700}
+.s0{color:var(--bad);font-weight:800}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+footer{text-align:center;font-size:13px;font-weight:700;color:var(--mut);padding:18px 16px 2px}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bg-scene" aria-hidden="true">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<div class="wrap">
+  <!-- Top Bar (Matching Soft Neumorphism & 3D Glassmorphism Theme) -->
+  <nav class="card topbar" aria-label="Bar atas">
+    <div class="brand-pill">
+      <span class="brand-dot"></span>
+      <span>Fisika Zat Padat · UM</span>
+    </div>
+    <div class="top-right">
+      <span class="stat-pill" id="top-cnt">📋 1 / 60</span>
+      <button class="neu-pill" id="theme-toggle" type="button" aria-label="Ganti tema">🌙 Dark Mode</button>
+    </div>
+  </nav>
+
+  <!-- Hero Header Card -->
+  <header class="card hero">
+    <div class="hin">
+      <div>
+        <div class="kop">Departemen Fisika · FMIPA Universitas Negeri Malang</div>
+        <h1>Latihan Soal Fisika Zat Padat</h1>
+        <p class="sub">60 soal pilihan ganda konseptual, termasuk soal bergambar (grafik, kurva histeresis, diagram pita, susunan spin). Soal berhitung dilengkapi bantuan rumus serta kunci jawaban dan pembahasan lengkap setiap opsi. Semangat UASnya, semoga memberikan hasil yang terbaik.</p>
+        <div class="chips">
+          <span>Pita energi</span>
+          <span>Semikonduktor</span>
+          <span>Dielektrik &amp; optik</span>
+          <span>Magnetisme</span>
+        </div>
+      </div>
+      <div class="hfig">
+        <div class="wlee-frame">
+          <div class="wlee-inner">
+            <img src="wlee.jpg" alt="wlee">
+            <div class="wlee-gloss" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 2-Column Quiz Area -->
+  <main class="main" id="kuis">
+    <section class="card q">
+      <div class="qtop">
+        <span class="tag" id="tag"></span>
+        <span class="cnt" id="cnt"></span>
+      </div>
+      <div class="qt" id="qt"></div>
+      <div id="fig"></div>
+      <div id="hint"></div>
+      <div class="ops" id="ops"></div>
+
+      <div class="exp" id="exp">
+        <div class="exp-hd">
+          <span class="exp-badge" id="exp-badge"></span>
+        </div>
+        <div class="exp-right" id="exp-right"></div>
+        <div class="exp-wrong-title">Alasan pilihan lain salah:</div>
+        <ul class="exp-wrong-list" id="exp-wrong"></ul>
+      </div>
+
+      <div class="nav">
+        <button class="btn" id="prev" type="button">← Sebelumnya</button>
+        <div class="nav-mid">
+          <button class="btn rg" id="ragu" type="button">Ragu-ragu</button>
+          <button class="btn key" id="show-key" type="button">Lihat Kunci &amp; Pembahasan</button>
+        </div>
+        <button class="btn pr" id="next" type="button">Berikutnya →</button>
+      </div>
+    </section>
+
+    <aside class="card side">
+      <h2>Nomor soal</h2>
+      <div class="prog"><i id="pbar"></i></div>
+      <div class="pt" id="ptx">0 / 60 dijawab</div>
+
+      <label class="mode-box">
+        <span>Tampilkan kunci otomatis</span>
+        <span class="switch">
+          <input type="checkbox" id="auto-key">
+          <span class="slider"></span>
+        </span>
+      </label>
+
+      <div id="grid"></div>
+      <div class="leg">
+        <span><i style="background:var(--b2);border-color:var(--b2)"></i>Dijawab</span>
+        <span><i style="background:var(--ragu-bg);border-color:var(--rg)"></i>Ragu</span>
+        <span><i style="background:var(--ok);border-color:var(--ok)"></i>Benar</span>
+        <span><i style="background:var(--bad);border-color:var(--bad)"></i>Salah</span>
+      </div>
+      <button class="btn pr" id="done" type="button">Selesai &amp; lihat rekap</button>
+    </aside>
+  </main>
+
+  <section class="card rk" id="rekap">
+    <h2>Rekap Latihan &amp; Kunci Jawaban</h2>
+    <div class="pt">60 Soal Pilihan Ganda · Fisika Zat Padat</div>
+    <div class="stats" id="r-stats"></div>
+    <div id="r-bab"></div>
+    <div class="acts">
+      <button class="btn pr" id="back" type="button">← Kembali ke soal</button>
+      <button class="btn" id="show-all-keys" type="button">Buka semua pembahasan di soal</button>
+      <button class="btn" id="reset" type="button">Ulangi dari awal</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:52px;text-align:center">No</th>
+          <th>Topik</th>
+          <th style="width:76px;text-align:center">Jawaban</th>
+          <th style="width:76px;text-align:center">Kunci</th>
+          <th style="width:110px">Status</th>
+          <th>Ringkasan Kunci</th>
+        </tr>
+      </thead>
+      <tbody id="r-tbl"></tbody>
+    </table>
+  </section>
+
+  <footer>Latihan mandiri Fisika Zat Padat · Departemen Fisika FMIPA UM</footer>
+</div>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
