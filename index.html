@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latihan Fisika Zat Padat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#e9e4ff;
+  --bg-grad:linear-gradient(135deg,#e4e8ff 0%,#f3e7ff 50%,#e2f2ff 100%);
+  --card:rgba(255,255,255,.80);
+  --card-bd:rgba(255,255,255,.85);
+  --card-sh:0 12px 40px -10px rgba(45,27,105,.22),inset 0 1px 0 rgba(255,255,255,.9);
+  --surface:rgba(255,255,255,.68);
+  --surface-hover:rgba(240,245,255,.92);
+  --input-bg:rgba(255,255,255,.78);
+  --fg-bg:rgba(255,255,255,.94);
+  --ink:#0f1b33;
+  --mut:#4a5a78;
+  --line:rgba(20,40,95,.14);
+  --b1:#0b3d91;
+  --b2:#1e5fd0;
+  --b3:rgba(30,95,208,.12);
+  --ac:#22b8e6;
+  --ok:#15803d;
+  --okbg:rgba(236,253,243,.90);
+  --okbd:rgba(34,197,94,.5);
+  --bad:#b42318;
+  --badbg:rgba(254,243,242,.90);
+  --badbd:rgba(239,68,68,.5);
+  --rg:#e8a317;
+  --ragu-bg:rgba(255,246,224,.90);
+  --ragu-ink:#8a5a00;
+  --hint-bg:rgba(235,243,255,.82);
+  --exp-bg:rgba(240,253,244,.88);
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#09081c;
+  --bg-grad:linear-gradient(135deg,#0b0924 0%,#140e38 50%,#081938 100%);
+  --card:rgba(12,17,38,.78);
+  --card-bd:rgba(255,255,255,.20);
+  --card-sh:0 16px 44px -10px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.14);
+  --surface:rgba(20,28,58,.66);
+  --surface-hover:rgba(34,48,94,.82);
+  --input-bg:rgba(10,15,34,.72);
+  --fg-bg:rgba(248,251,255,.95);
+  --ink:#f1f5ff;
+  --mut:#a7b8da;
+  --line:rgba(170,195,255,.20);
+  --b1:#80b5ff;
+  --b2:#3b82f6;
+  --b3:rgba(59,130,246,.22);
+  --ac:#38bdf8;
+  --ok:#4ade80;
+  --okbg:rgba(20,83,45,.46);
+  --okbd:rgba(74,222,128,.5);
+  --bad:#f87171;
+  --badbg:rgba(127,29,29,.46);
+  --badbd:rgba(248,113,113,.5);
+  --rg:#fbbf24;
+  --ragu-bg:rgba(120,53,15,.46);
+  --ragu-ink:#fcd34d;
+  --hint-bg:rgba(30,58,138,.36);
+  --exp-bg:rgba(14,42,30,.76);
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);background-image:var(--bg-grad);background-attachment:fixed;color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;transition:background-color .25s,color .25s}
+button,input{font:inherit}
+header{background:linear-gradient(120deg,#08306f 0%,#0b3d91 45%,#1e5fd0 100%);color:#fff;position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.18)}
+[data-theme="dark"] header{background:linear-gradient(120deg,#051636 0%,#092659 48%,#133b87 100%)}
+.hin{max-width:1240px;margin:auto;padding:clamp(22px,3.5vw,40px) max(4vw,16px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center}
+.kop-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.kop{font-size:13px;opacity:.88;font-weight:600;letter-spacing:.01em}
+.theme-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s,transform .15s}
+.theme-btn:hover{background:rgba(255,255,255,.24);transform:translateY(-1px)}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;margin:.3em 0 .35em;font-weight:800;text-wrap:balance}
+.sub{margin:0;opacity:.9;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{font-size:13px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(8px);padding:4px 10px;border-radius:99px}
+.hfig{position:relative;min-height:210px}
+.hfig svg{position:absolute;inset:0;width:100%;height:100%}
+.wrap{max-width:1240px;margin:auto;padding:22px max(4vw,16px) 48px}
+.card{background:var(--card);border:1px solid var(--card-bd);border-radius:18px;box-shadow:var(--card-sh);backdrop-filter:blur(18px) saturate(165%);-webkit-backdrop-filter:blur(18px) saturate(165%);transition:background .25s,border-color .25s}
+.id{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:16px 18px;margin-bottom:20px}
+.id label{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-bottom:4px}
+.id input{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--input-bg);color:var(--ink)}
+.id input:focus,button:focus-visible{outline:3px solid #9cc2ff;outline-offset:1px;border-color:var(--b2)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.q{padding:clamp(18px,3vw,30px)}
+.qtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tag{font-size:13px;font-weight:600;color:var(--b1);background:var(--b3);padding:5px 11px;border-radius:99px;border:1px solid var(--line)}
+.cnt{font-size:13px;color:var(--mut);font-weight:600}
+.qt{font-size:clamp(17px,1.9vw,19px);font-weight:600;margin:6px 0 14px;line-height:1.55}
+figure.fg{margin:0 0 16px;border:1px solid var(--line);border-radius:14px;padding:14px 12px 8px;background:var(--fg-bg);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+figure.fg svg{display:block;width:100%;max-width:560px;height:auto;margin:auto}
+figure.fg figcaption{text-align:center;font-size:13px;color:#526380;margin-top:6px}
+details.h{border:1px dashed rgba(59,130,246,.45);background:var(--hint-bg);backdrop-filter:blur(10px);border-radius:12px;padding:10px 14px;margin-bottom:16px}
+details.h summary{cursor:pointer;font-weight:700;color:var(--b1);font-size:15px}
+details.h p{margin:8px 0 2px;font-size:15.5px}
+.ops{display:grid;gap:10px}
+.op{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--line);background:var(--surface);backdrop-filter:blur(10px);border-radius:12px;cursor:pointer;color:var(--ink);transition:border-color .15s,background .15s,transform .1s}
+.op:hover{border-color:#7cb3ff;background:var(--surface-hover)}
+.op b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--b3);color:var(--b1);font-size:14px}
+.op.on{border-color:var(--b2);background:var(--b3)}
+.op.on b{background:var(--b2);color:#fff}
+.op.correct{border-color:var(--okbd);background:var(--okbg)}
+.op.correct b{background:var(--ok);color:#062814}
+.op.wrong{border-color:var(--badbd);background:var(--badbg)}
+.op.wrong b{background:var(--bad);color:#fff}
+.op>span{padding-top:3px;overflow-x:auto;overflow-y:hidden;max-width:100%}
+.katex{font-size:1.08em}
+.h .katex{font-size:1.12em}
+.nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.nav .btn{white-space:nowrap}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);backdrop-filter:blur(8px);color:var(--ink);font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{border-color:#7cb3ff;background:var(--surface-hover)}
+.btn.pr{background:var(--b2);border-color:var(--b2);color:#fff}
+.btn.pr:hover{background:#184eb0}
+.btn.rg.on{background:var(--ragu-bg);border-color:var(--rg);color:var(--ragu-ink)}
+.btn.key.on{background:var(--okbg);border-color:var(--okbd);color:var(--ok)}
+.btn:disabled{opacity:.45;cursor:default}
+.exp{margin-top:18px;border:1.5px solid var(--okbd);background:var(--exp-bg);backdrop-filter:blur(12px);border-radius:14px;padding:16px 18px;display:none}
+.exp.on{display:block}
+.exp-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.exp-badge{display:inline-flex;align-items:center;gap:6px;background:var(--ok);color:#062814;font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px}
+:root:not([data-theme="dark"]) .exp-badge{color:#fff}
+.exp-right{background:var(--surface);border:1px solid var(--okbd);border-radius:10px;padding:11px 14px;margin-bottom:12px;font-size:15px}
+.exp-right strong{color:var(--ok)}
+.exp-wrong-title{font-size:13.5px;font-weight:700;color:var(--bad);margin:0 0 8px}
+.exp-wrong-list{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.exp-wrong-list li{background:var(--surface);border:1px solid var(--badbd);border-radius:10px;padding:9px 12px;font-size:14.5px;line-height:1.5}
+.exp-wrong-list li b{color:var(--bad);margin-right:4px}
+.side{padding:18px;position:sticky;top:16px}
+.side h2{font-size:16px;margin:0 0 4px}
+.prog{height:8px;background:var(--b3);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--b2),var(--ac));width:0;transition:width .3s}
+.pt{font-size:13px;color:var(--mut)}
+.grp{margin-top:14px}
+.grp h3{font-size:13px;color:var(--mut);margin:0 0 6px;font-weight:700}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
+.n{height:40px;border-radius:9px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:14px;cursor:pointer;color:var(--ink);position:relative}
+.n.a{background:var(--b2);border-color:var(--b2);color:#fff}
+.n.r{background:var(--ragu-bg);border-color:var(--rg);color:var(--ragu-ink)}
+.n.a.r{background:var(--b2);color:#fff;border-color:var(--rg);box-shadow:inset 0 0 0 2px var(--rg)}
+.n.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+[data-theme="dark"] .n.ok{color:#052e16}
+.n.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.n.c{outline:3px solid var(--ac);outline-offset:1px}
+.leg{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--mut);margin-top:14px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px;border:1.5px solid var(--line)}
+.side .btn{width:100%;margin-top:10px}
+.mode-box{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:600}
+.switch{position:relative;width:44px;height:24px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:#94a3b8;border-radius:99px;cursor:pointer;transition:.2s}
+.slider:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked+.slider{background:var(--ok)}
+.switch input:checked+.slider:before{transform:translateX(20px)}
+#rekap{display:none}
+.rk{padding:clamp(18px,3vw,30px)}
+.rk h2{font-size:clamp(24px,3vw,32px);margin:0 0 4px;line-height:1.1}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.st{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface)}
+.st b{display:block;font-size:28px;line-height:1.1;color:var(--b1)}
+.st span{font-size:13px;color:var(--mut)}
+.bab{display:grid;grid-template-columns:minmax(0,1fr) 120px 80px;gap:10px;align-items:center;font-size:14.5px;padding:6px 0}
+.bar{height:10px;background:var(--b3);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--b2)}
+.bab em{font-style:normal;text-align:right;color:var(--mut);white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{background:var(--b3);color:var(--b1);font-size:13px}
+td.c{text-align:center;font-weight:700}
+.s1{color:var(--ok);font-weight:700}.s2{color:var(--rg);font-weight:600}.s0{color:var(--bad);font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+footer{text-align:center;font-size:13px;color:var(--mut);padding:0 16px 28px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.side{position:static}.hin{grid-template-columns:minmax(0,1fr)}.hfig{min-height:170px}}
+@media(max-width:600px){.id{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.st b{font-size:24px}.bab{grid-template-columns:minmax(0,1fr) 70px 64px}.nav .btn{flex:1 1 40%}table{font-size:13px}.hide-s{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.el{animation:drift 2.4s ease-in-out infinite alternate}
+.bg-waves{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg-waves svg{position:absolute;inset:-8%;width:116%;height:116%;filter:blur(2px)}
+.wv1{animation:waveFlow1 16s ease-in-out infinite alternate}
+.wv2{animation:waveFlow2 20s ease-in-out infinite alternate}
+.wv3{animation:waveFlow3 24s ease-in-out infinite alternate}
+.orb{position:absolute;border-radius:50%;filter:blur(1px);box-shadow:inset -10px -14px 28px rgba(0,0,0,.22),inset 8px 10px 22px rgba(255,255,255,.55),0 18px 40px rgba(80,30,160,.25);animation:orbFloat 14s ease-in-out infinite alternate}
+.orb1{width:170px;height:170px;top:14%;left:6%;background:radial-gradient(circle at 30% 30%,#ffd6f6,#c048ff 55%,#4b1d95);opacity:.65}
+.orb2{width:120px;height:120px;top:58%;right:8%;background:radial-gradient(circle at 30% 30%,#e0f7ff,#38bdf8 55%,#1d4ed8);opacity:.7;animation-duration:18s;animation-delay:-4s}
+.orb3{width:220px;height:220px;bottom:-40px;left:38%;background:radial-gradient(circle at 30% 30%,#ffe4f3,#f472b6 50%,#7e22ce);opacity:.55;animation-duration:22s;animation-delay:-8s}
+.orb4{width:85px;height:85px;top:30%;right:22%;background:radial-gradient(circle at 30% 30%,#fff,#a78bfa 60%,#3b82f6);opacity:.6;animation-duration:12s;animation-delay:-2s}
+:root:not([data-theme="dark"]) .bg-waves{opacity:.72}
+[data-theme="dark"] .bg-waves{opacity:.95}
+@keyframes waveFlow1{0%{transform:translate3d(-3%,0,0) scale(1)}100%{transform:translate3d(3%,-3%,0) scale(1.05)}}
+@keyframes waveFlow2{0%{transform:translate3d(3%,2%,0) scale(1.03)}100%{transform:translate3d(-4%,-2%,0) scale(.98)}}
+@keyframes waveFlow3{0%{transform:translate3d(-2%,-2%,0) scale(1)}100%{transform:translate3d(4%,3%,0) scale(1.06)}}
+@keyframes orbFloat{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(24px,-28px,0) scale(1.08)}}
+.card{backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%)}
+</style>
+</head>
+<body>
+<div class="bg-waves" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="wg1" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ff4fd8" stop-opacity=".75"/>
+        <stop offset="50%" stop-color="#8b5cf6" stop-opacity=".65"/>
+        <stop offset="100%" stop-color="#22d3ee" stop-opacity=".70"/>
+      </linearGradient>
+      <linearGradient id="wg2" x1="100%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity=".70"/>
+        <stop offset="50%" stop-color="#a855f7" stop-opacity=".60"/>
+        <stop offset="100%" stop-color="#ec4899" stop-opacity=".72"/>
+      </linearGradient>
+      <linearGradient id="wg3" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#6366f1" stop-opacity=".55"/>
+        <stop offset="50%" stop-color="#f472b6" stop-opacity=".65"/>
+        <stop offset="100%" stop-color="#06b6d4" stop-opacity=".55"/>
+      </linearGradient>
+    </defs>
+    <path class="wv1" d="M-120,260 C220,90 480,430 820,250 C1120,90 1320,360 1580,210" fill="none" stroke="url(#wg1)" stroke-width="110" stroke-linecap="round"/>
+    <path class="wv2" d="M-140,620 C200,440 520,760 880,540 C1180,360 1340,660 1580,510" fill="none" stroke="url(#wg2)" stroke-width="130" stroke-linecap="round"/>
+    <path class="wv3" d="M120,-80 C380,180 180,480 560,640 C900,780 1120,420 1480,760" fill="none" stroke="url(#wg3)" stroke-width="95" stroke-linecap="round"/>
+  </svg>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="orb orb4"></div>
+</div>
+<header>
+  <div class="hin">
+    <div>
+      <div class="kop-row">
+        <div class="kop">Departemen Fisika · FMIPA Universitas Negeri Malang</div>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Ganti tema">🌙 Dark Mode</button>
+      </div>
+      <h1>Latihan Soal Fisika Zat Padat</h1>
+      <p class="sub">60 soal pilihan ganda konseptual, termasuk soal bergambar (grafik, kurva histeresis, diagram pita, susunan spin). Soal berhitung dilengkapi bantuan rumus serta kunci jawaban dan pembahasan lengkap setiap opsi.</p>
+      <div class="chips"><span>Pita energi</span><span>Semikonduktor</span><span>Dielektrik &amp; optik</span><span>Magnetisme</span></div>
+    </div>
+    <div class="hfig" aria-hidden="true">
+      <svg viewBox="0 0 420 220" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd6ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+          <radialGradient id="at" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#7fb4ff"/></radialGradient>
+        </defs>
+        <g opacity=".22" fill="#fff">
+          <g id="row"><circle cx="250" cy="22" r="3"/><circle cx="280" cy="22" r="3"/><circle cx="310" cy="22" r="3"/><circle cx="340" cy="22" r="3"/><circle cx="370" cy="22" r="3"/><circle cx="400" cy="22" r="3"/></g>
+          <use href="#row" y="30"/><use href="#row" y="60"/><use href="#row" y="90"/><use href="#row" y="120"/><use href="#row" y="150"/><use href="#row" y="180"/>
+        </g>
+        <rect x="30" y="18" width="250" height="186" rx="14" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.25)"/>
+        <line x1="50" y1="190" x2="268" y2="190" stroke="#fff" stroke-width="1.5" opacity=".8"/>
+        <line x1="155" y1="196" x2="155" y2="30" stroke="#fff" stroke-width="1.5" opacity=".8"/>
+        <text x="160" y="40" fill="#fff" font-size="12" font-weight="700">E</text>
+        <text x="258" y="184" fill="#fff" font-size="12" font-weight="700">k</text>
+        <line x1="65" y1="34" x2="65" y2="190" stroke="#fff" stroke-dasharray="3 4" opacity=".5"/>
+        <line x1="245" y1="34" x2="245" y2="190" stroke="#fff" stroke-dasharray="3 4" opacity=".5"/>
+        <text x="50" y="206" fill="#fff" font-size="11" opacity=".85">−π/a</text>
+        <text x="234" y="206" fill="#fff" font-size="11" opacity=".85">π/a</text>
+        <rect x="65" y="112" width="180" height="24" fill="#22b8e6" opacity=".22"/>
+        <text x="200" y="128" fill="#bff0ff" font-size="11" font-weight="700">celah E<tspan font-size="8" dy="3">g</tspan></text>
+        <path d="M65 136 Q100 132 125 160 Q155 186 185 160 Q210 132 245 136" fill="none" stroke="url(#gp)" stroke-width="3"/>
+        <path d="M65 112 Q95 108 120 78 Q155 44 190 78 Q215 108 245 112" fill="none" stroke="#fff" stroke-width="3"/>
+        <g class="el"><circle cx="155" cy="62" r="6" fill="url(#at)"/></g>
+        <circle cx="155" cy="173" r="6" fill="none" stroke="#fff" stroke-width="2"/>
+        <text x="300" y="214" fill="#fff" font-size="11" opacity=".8">kisi kristal</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <form class="card id" onsubmit="return false">
+    <div><label for="nm">Nama lengkap</label><input id="nm" autocomplete="off" placeholder="Tulis nama"></div>
+    <div><label for="nim">NIM</label><input id="nim" autocomplete="off" inputmode="numeric" placeholder="Tulis NIM"></div>
+    <div><label for="kls">Offering / Kelas</label><input id="kls" autocomplete="off" placeholder="Mis. Offering A"></div>
+  </form>
+
+  <main class="main" id="kuis">
+    <section class="card q">
+      <div class="qtop">
+        <span class="tag" id="tag"></span>
+        <span class="cnt" id="cnt"></span>
+      </div>
+      <div class="qt" id="qt"></div>
+      <div id="fig"></div>
+      <div id="hint"></div>
+      <div class="ops" id="ops"></div>
+
+      <div class="exp" id="exp">
+        <div class="exp-hd">
+          <span class="exp-badge" id="exp-badge"></span>
+        </div>
+        <div class="exp-right" id="exp-right"></div>
+        <div class="exp-wrong-title">Alasan pilihan lain salah:</div>
+        <ul class="exp-wrong-list" id="exp-wrong"></ul>
+      </div>
+
+      <div class="nav">
+        <button class="btn" id="prev" type="button">← Sebelumnya</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn rg" id="ragu" type="button">Ragu-ragu</button>
+          <button class="btn key" id="show-key" type="button">Lihat Kunci &amp; Pembahasan</button>
+        </div>
+        <button class="btn pr" id="next" type="button">Berikutnya →</button>
+      </div>
+    </section>
+
+    <aside class="card side">
+      <h2>Nomor soal</h2>
+      <div class="prog"><i id="pbar"></i></div>
+      <div class="pt" id="ptx">0 / 60 dijawab</div>
+
+      <label class="mode-box">
+        <span>Tampilkan kunci otomatis</span>
+        <span class="switch">
+          <input type="checkbox" id="auto-key">
+          <span class="slider"></span>
+        </span>
+      </label>
+
+      <div id="grid"></div>
+      <div class="leg">
+        <span><i style="background:var(--b2);border-color:var(--b2)"></i>Dijawab</span>
+        <span><i style="background:var(--ragu-bg);border-color:var(--rg)"></i>Ragu</span>
+        <span><i style="background:var(--ok);border-color:var(--ok)"></i>Benar</span>
+        <span><i style="background:var(--bad);border-color:var(--bad)"></i>Salah</span>
+      </div>
+      <button class="btn pr" id="done" type="button">Selesai &amp; lihat rekap</button>
+    </aside>
+  </main>
+
+  <section class="card rk" id="rekap">
+    <h2>Rekap Latihan &amp; Kunci Jawaban</h2>
+    <div class="pt" id="r-id"></div>
+    <div class="stats" id="r-stats"></div>
+    <div id="r-bab"></div>
+    <div class="acts">
+      <button class="btn pr" id="back" type="button">← Kembali ke soal</button>
+      <button class="btn" id="show-all-keys" type="button">Buka semua pembahasan di soal</button>
+      <button class="btn" id="reset" type="button">Ulangi dari awal</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:52px">No</th>
+          <th>Topik</th>
+          <th style="width:76px;text-align:center">Jawaban</th>
+          <th style="width:76px;text-align:center">Kunci</th>
+          <th style="width:110px">Status</th>
+          <th class="hide-s">Ringkasan Kunci</th>
+        </tr>
+      </thead>
+      <tbody id="r-tbl"></tbody>
+    </table>
+  </section>
+</div>
+
+<footer>Latihan mandiri Fisika Zat Padat · Departemen Fisika FMIPA UM</footer>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
